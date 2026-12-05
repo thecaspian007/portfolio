@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/Badge";
 import { StickyToc } from "@/components/ui/StickyToc";
 import { MdxContent } from "@/components/mdx/MdxContent";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { ArticleIllustration } from "@/components/articles/ArticleIllustration";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -117,6 +118,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               </Badge>
             ))}
           </div>
+
+          <ArticleIllustration
+            variant={article.coverVariant}
+            className="mt-7 aspect-[16/5] max-h-60"
+          />
         </header>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12">

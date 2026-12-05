@@ -156,44 +156,7 @@ export default function AboutHomePage() {
           </div>
         </section>
 
-        {/* Section 2: Professional Snapshot */}
-        <section
-          aria-labelledby="snapshot-heading"
-          className="border-b border-[var(--border-subtle)] py-12 sm:py-14"
-        >
-          <h2
-            id="snapshot-heading"
-            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-          >
-            Professional Snapshot
-          </h2>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {professionalSnapshot.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
-              >
-                <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                    {item.scope}
-                  </span>
-                  <p className="mt-1.5 font-mono text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-                    {item.value}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
-                    {item.label}
-                  </p>
-                </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {item.context}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 3: Education */}
+        {/* Section 2: Education */}
         <section
           aria-labelledby="education-heading"
           className="border-b border-[var(--border-subtle)] py-12 sm:py-14"
@@ -237,6 +200,43 @@ export default function AboutHomePage() {
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
               {educationInfo.notes}
             </p>
+          </div>
+        </section>
+
+        {/* Section 3: Professional Snapshot */}
+        <section
+          aria-labelledby="snapshot-heading"
+          className="border-b border-[var(--border-subtle)] py-12 sm:py-14"
+        >
+          <h2
+            id="snapshot-heading"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Professional Snapshot
+          </h2>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {professionalSnapshot.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+              >
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    {item.scope}
+                  </span>
+                  <p className="mt-1.5 font-mono text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
+                    {item.label}
+                  </p>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {item.context}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -323,7 +323,7 @@ export default function AboutHomePage() {
                 </p>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {[...group.primary, ...group.working].map((skill) => (
-                    <Badge key={skill} variant="default">
+                    <Badge key={skill} variant="accent">
                       {skill}
                     </Badge>
                   ))}
