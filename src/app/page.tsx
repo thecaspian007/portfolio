@@ -21,6 +21,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/Badge";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ArticleCard } from "@/components/articles/ArticleCard";
+import { ArticleIllustration } from "@/components/articles/ArticleIllustration";
 
 export const metadata = buildPageMetadata({
   title: siteConfig.seoTitle,
@@ -395,9 +396,13 @@ export default function AboutHomePage() {
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-3 transition-colors hover:border-[var(--border-strong)]"
+                    className="group flex items-center gap-3.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 transition-colors hover:border-[var(--border-strong)]"
                   >
-                    <div>
+                    <ArticleIllustration
+                      variant={post.coverVariant}
+                      className="hidden h-16 w-28 shrink-0 sm:block"
+                    />
+                    <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
                         {post.title}
                       </p>
@@ -411,7 +416,7 @@ export default function AboutHomePage() {
                       </p>
                     </div>
                     <ArrowUpRight
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]"
+                      className="h-4 w-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]"
                       aria-hidden="true"
                     />
                   </a>

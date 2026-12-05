@@ -6,6 +6,7 @@ import { mediumArticles } from "@/content/data/medium-articles";
 import { siteConfig } from "@/content/data/profile";
 import { buildPageMetadata } from "@/lib/seo";
 import { ArticleCard } from "@/components/articles/ArticleCard";
+import { ArticleIllustration } from "@/components/articles/ArticleIllustration";
 import { Badge } from "@/components/ui/Badge";
 
 export const metadata = buildPageMetadata({
@@ -103,6 +104,18 @@ export default function WritingPage() {
                 className="group flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div>
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-4 block"
+                  >
+                    <ArticleIllustration
+                      variant={post.coverVariant}
+                      className="aspect-[16/6] transition-colors group-hover:border-[var(--border-strong)]"
+                    />
+                  </a>
+
                   <div className="flex items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
                     <time dateTime={post.publishedAt}>{formattedDate}</time>
                     <span>Medium</span>

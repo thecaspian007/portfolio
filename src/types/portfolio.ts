@@ -1,3 +1,5 @@
+import type { ArticleCoverVariant } from "@/components/articles/ArticleIllustration";
+
 export type ProjectCategory =
   | "Backend Engineering"
   | "Distributed Systems"
@@ -50,6 +52,7 @@ export interface ArticleFrontmatter {
   tags: string[];
   relatedProjects: string[];
   featured: boolean;
+  coverVariant?: ArticleCoverVariant;
 }
 
 export interface ArticleData extends ArticleFrontmatter {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import type { ArticleFrontmatter } from "@/types/portfolio";
 import { Badge } from "@/components/ui/Badge";
+import { ArticleIllustration } from "@/components/articles/ArticleIllustration";
 
 export function ArticleCard({ article }: { article: ArticleFrontmatter }) {
   const formattedDate = new Date(article.publishedAt).toLocaleDateString(
@@ -16,6 +17,13 @@ export function ArticleCard({ article }: { article: ArticleFrontmatter }) {
   return (
     <article className="group flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)]">
       <div>
+        <Link href={`/writing/${article.slug}`} className="block mb-4">
+          <ArticleIllustration
+            variant={article.coverVariant}
+            className="aspect-[16/6] transition-colors group-hover:border-[var(--border-strong)]"
+          />
+        </Link>
+
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
           <time dateTime={article.publishedAt}>{formattedDate}</time>
           <span aria-hidden="true">·</span>
@@ -58,4 +66,3 @@ export function ArticleCard({ article }: { article: ArticleFrontmatter }) {
     </article>
   );
 }
-

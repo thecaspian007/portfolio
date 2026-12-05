@@ -1,9 +1,12 @@
+import type { ArticleCoverVariant } from "@/components/articles/ArticleIllustration";
+
 export interface MediumArticle {
   title: string;
   url: string;
   publishedAt: string;
   summary: string;
   tags: string[];
+  coverVariant: ArticleCoverVariant;
   featuredOnHome?: boolean;
   relatedProjects?: string[];
 }
@@ -16,6 +19,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Architecture, ANN indexing (HNSW, FAISS, Annoy), similarity search, metadata filtering, and embedding storage design for high-dimensional retrieval.",
     tags: ["Vector Databases", "AI Engineering", "Architecture"],
+    coverVariant: "vector-db",
     featuredOnHome: true,
     relatedProjects: ["enterprise-ai-saas"],
   },
@@ -26,6 +30,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Containerization fundamentals, image layers, networking, volumes, and practical workflows for packaging and deploying backend services.",
     tags: ["Docker", "Containers", "Cloud Infrastructure"],
+    coverVariant: "docker",
     featuredOnHome: false,
     relatedProjects: ["real-time-video-kyc"],
   },
@@ -36,6 +41,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "SQL query execution structure, join strategies, indexing impact on query plans, and performance tuning fundamentals.",
     tags: ["SQL", "Databases", "Performance"],
+    coverVariant: "sql",
     featuredOnHome: false,
   },
   {
@@ -45,6 +51,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Space-efficient probabilistic set membership, hash-function trade-offs, false-positive tuning, and real-world database/cache lookup applications.",
     tags: ["Data Structures", "Distributed Systems", "Backend"],
+    coverVariant: "bloom-filter",
     featuredOnHome: true,
   },
   {
@@ -54,6 +61,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Deep dive into PostgreSQL's process and memory architecture, MVCC, query planner/executor stages, and storage internals.",
     tags: ["PostgreSQL", "Databases", "Internals"],
+    coverVariant: "postgres",
     featuredOnHome: true,
   },
   {
@@ -63,6 +71,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Inverted indexes, shards and replicas, distributed indexing/search pipelines, and log analytics with the Elastic Stack.",
     tags: ["Elasticsearch", "Search", "Observability"],
+    coverVariant: "elasticsearch",
     featuredOnHome: true,
   },
   {
@@ -72,6 +81,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Content-addressable storage, Merkle DAGs, blobs/trees/commits, and how Git's internal data model powers branching and merging.",
     tags: ["Git", "Data Structures", "Developer Tools"],
+    coverVariant: "git",
   },
   {
     title: "Machine Learning and Time-Frequency Analysis in Signal Processing: A Deep Dive into Wavelet Analysis",
@@ -80,6 +90,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Combining wavelet transforms with machine learning for detecting transient and localized features in signal processing.",
     tags: ["Machine Learning", "Signal Processing", "Mathematics"],
+    coverVariant: "wavelet",
   },
   {
     title: "Analysis of Investments, Portfolio Management, and Time Series Forecasting",
@@ -88,6 +99,7 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Time-series forecasting and statistical portfolio analysis applied to NSE market data.",
     tags: ["Python", "Time Series", "Statistics"],
+    coverVariant: "time-series",
   },
   {
     title: "Image Processing and Remote Sensing Using Partial Differential Equations",
@@ -96,6 +108,6 @@ export const mediumArticles: MediumArticle[] = [
     summary:
       "Applying PDE-based filtering, OpenCV, and CNN autoencoders for denoising and enhancing remote sensing imagery.",
     tags: ["Python", "Image Processing", "Mathematics"],
+    coverVariant: "image-pde",
   },
 ];
-
