@@ -43,6 +43,24 @@ export const professionalSnapshot: SnapshotMetric[] = [
     context: "Production engineering across IDfy (2021–2024) and SiftHub (2024–Present).",
   },
   {
+    value: "50+",
+    label: "Automated RFP Vendor Portals",
+    scope: "Applied AI",
+    context: "Built automated RFP autofilling workflows across 50+ vendor portals at SiftHub.",
+  },
+  {
+    value: "30+",
+    label: "Enterprise Customers",
+    scope: "Platform Reach",
+    context: "Supported on SiftHub's multi-tenant AI SaaS platform.",
+  },
+  {
+    value: "20+",
+    label: "SaaS Integrations",
+    scope: "Ecosystem",
+    context: "Enterprise connectors including Salesforce, Gong, Zoom, Notion, Confluence, Outlook, and SharePoint.",
+  },
+  {
     value: "900+ RPS",
     label: "Peak IPL Onboarding Load",
     scope: "Platform Scale",
@@ -52,7 +70,7 @@ export const professionalSnapshot: SnapshotMetric[] = [
     value: "100K+",
     label: "Daily Real-Time Calls",
     scope: "Platform Scale",
-    context: "Supported on IDfy's WebRTC & Janus Video KYC infrastructure.",
+    context: "Supported on IDfy's Video KYC platform powered by WebRTC, Janus, and Ant Media servers.",
   },
   {
     value: "7K+",
@@ -72,24 +90,6 @@ export const professionalSnapshot: SnapshotMetric[] = [
     scope: "Operational Impact",
     context: "Reduced end-to-end KYC review turnaround from ~2 days to under 5 minutes.",
   },
-  {
-    value: "50+",
-    label: "Automated RFP Vendor Portals",
-    scope: "Applied AI",
-    context: "Built automated RFP autofilling workflows across 50+ vendor portals at SiftHub.",
-  },
-  {
-    value: "30+",
-    label: "Enterprise Customers",
-    scope: "Platform Reach",
-    context: "Supported on SiftHub's multi-tenant AI SaaS platform.",
-  },
-  {
-    value: "20+",
-    label: "SaaS Integrations",
-    scope: "Ecosystem",
-    context: "Enterprise connectors including Salesforce, Gong, Zoom, Notion, Confluence, Outlook, and SharePoint.",
-  },
 ];
 
 export const educationInfo = {
@@ -98,7 +98,7 @@ export const educationInfo = {
   program: "Five-year full-time Integrated Dual Degree Program",
   degrees: ["M.Sc. Mathematics (Hons.)", "B.E. Chemical Engineering (Hons.)"],
   notes:
-    "Completed the five-year integrated dual-degree curriculum combining rigorous quantitative foundations in mathematics with chemical engineering systems modeling.",
+    "Completed the five-year integrated dual-degree curriculum combining rigorous quantitative foundations in mathematics with Computer Science, Data Science and Statistics electives.",
 };
 
 export const engineeringPhilosophy = [

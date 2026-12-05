@@ -6,7 +6,16 @@ export const skillDomains: SkillDomain[] = [
     description:
       "Primary engineering focus: building strongly typed, concurrent APIs, multi-tenant services, and webhook/real-time backends.",
     primary: ["Java", "Spring Boot", "REST APIs", "Webhooks", "WebSockets"],
-    working: ["Python", "FastAPI", "Elixir", "Phoenix", "GraphQL"],
+    working: [
+      "Python",
+      "FastAPI",
+      "Elixir",
+      "Phoenix",
+      "GraphQL",
+      "Firebase",
+      "ngrok",
+      "Nginx",
+    ],
   },
   {
     domain: "Distributed Systems",
@@ -24,8 +33,8 @@ export const skillDomains: SkillDomain[] = [
     domain: "Databases",
     description:
       "Schema modeling, query optimization, caching layers, full-text search, analytical stores, and vector retrieval.",
-    primary: ["MySQL", "MongoDB", "Redis", "SQL and NoSQL"],
-    working: ["Elasticsearch", "ClickHouse", "Vector Databases"],
+    primary: ["MySQL", "PostgreSQL", "MongoDB", "Redis"],
+    working: ["Supabase", "Elasticsearch", "ClickHouse", "Vector Databases"],
   },
   {
     domain: "Cloud and Infrastructure",

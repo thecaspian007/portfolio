@@ -322,12 +322,7 @@ export default function AboutHomePage() {
                   {group.description}
                 </p>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
-                  {group.primary.map((skill) => (
-                    <Badge key={skill} variant="accent">
-                      {skill}
-                    </Badge>
-                  ))}
-                  {group.working.map((skill) => (
+                  {[...group.primary, ...group.working].map((skill) => (
                     <Badge key={skill} variant="default">
                       {skill}
                     </Badge>
