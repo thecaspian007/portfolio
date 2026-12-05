@@ -4,11 +4,11 @@ This document tracks every placeholder, external limitation, and detail that req
 
 ---
 
-## 1. Resume PDF Asset (Required Action)
+## 1. Resume PDF Asset (Active)
 
-- **Status:** Missing (`public/resume/Sumeet_Singh_CV.pdf` was not created because fabricating a CV is disallowed).
-- **Current Behavior:** `/resume` renders a complete structured online resume summary alongside a clear placeholder banner explaining where to place the PDF, and the Hero CTA routes to `/resume`.
-- **Action Needed:** Copy your verified PDF resume to `public/resume/Sumeet_Singh_CV.pdf` and rebuild/push. (Note: `thecaspian007/thecaspian007` references `assets/Sumeet_Singh.pdf`, which was not automatically pulled so you can place your latest target CV.)
+- **Status:** Active (`public/resume/Sumeet_Singh_CV.pdf` populated from `https://raw.githubusercontent.com/thecaspian007/thecaspian007/main/assets/Sumeet_Singh.pdf`).
+- **Behavior:** `/resume` serves the embedded PDF preview (`<iframe>`) and direct Download button, and the Homepage Hero links directly to download `/resume/Sumeet_Singh_CV.pdf`.
+- **Note:** Whenever you update `assets/Sumeet_Singh.pdf` in `thecaspian007/thecaspian007`, copy the updated file to `public/resume/Sumeet_Singh_CV.pdf` and push to keep the embedded viewer and direct download in sync.
 
 ---
 
