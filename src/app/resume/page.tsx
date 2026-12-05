@@ -135,7 +135,7 @@ export default function ResumePage() {
                 </h3>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {[...group.primary, ...group.working].map((skill) => (
-                    <Badge key={skill} variant="default">
+                    <Badge key={skill} variant="accent">
                       {skill}
                     </Badge>
                   ))}
