@@ -19,8 +19,8 @@ export const experiences: ExperienceItem[] = [
     ],
     highlights: [
       "Contributed to multi-tenant architecture spanning Enterprise, Starter, and Trial tiers with tenant isolation, organization-level configuration, entitlements, quotas, rate limiting, and usage-based billing/overage tracking.",
-      "Built and maintained backend pipelines supporting 15+ enterprise SaaS integrations (Salesforce, Zoom, Notion, Outlook, Gong, SharePoint, Confluence) and data ingestion into RAG workflows.",
-      "Implemented enterprise governance capabilities including RBAC, public/private/client sharing, immutable snapshots, read-only forks, and multi-account organization/sandbox switching.",
+      "Built and maintained backend pipelines supporting 20+ enterprise SaaS integrations (Salesforce, Zoom, Notion, Outlook, Gong, SharePoint, Confluence) and data ingestion into RAG workflows.",
+      "Built automated RFP autofilling workflows across 50+ vendor portals alongside enterprise governance capabilities (RBAC, public/private/client sharing, immutable snapshots, read-only forks, and multi-account org/sandbox switching).",
     ],
     relatedProjects: ["enterprise-ai-saas"],
   },
@@ -39,8 +39,8 @@ export const experiences: ExperienceItem[] = [
       "Cloud-Native Infrastructure",
     ],
     highlights: [
-      "Operated and improved reliability for real-time P2P Video KYC infrastructure built with Java microservices, WebRTC, Janus, and RabbitMQ supporting 100K+ daily calls and 7K+ concurrent sessions.",
-      "Contributed to RBI Video KYC review workflow automation that expanded daily review capacity from ~2,000 to 25,000 reviews and reduced turnaround time from ~2 days to under 10 minutes.",
+      "Operated and improved reliability for real-time P2P Video KYC infrastructure built with Java microservices, WebRTC, Janus, and RabbitMQ supporting 100K+ daily calls, 7K+ concurrent sessions, and 900+ RPS peak IPL-season onboarding traffic for Dream11.",
+      "Contributed to RBI Video KYC review workflow automation that expanded daily review capacity from ~2,000 to 25,000 reviews and reduced turnaround time from ~2 days to under 5 minutes.",
       "Worked on custom domain infrastructure (DNS, Kubernetes Ingress, load balancers, and tenant-aware routing) for enterprise customers.",
     ],
     relatedProjects: [

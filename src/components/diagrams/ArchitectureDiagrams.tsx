@@ -212,7 +212,7 @@ export function ArchitectureDiagram({
             y={215}
             w={165}
             h={72}
-            title="15+ SaaS Sources"
+            title="20+ SaaS Sources"
             subtitle="Salesforce · Gong · Notion · Zoom"
             tone="external"
           />
@@ -392,7 +392,7 @@ export function ArchitectureDiagram({
         title="Conceptual Workflow · High-Throughput RBI Video KYC Review Pipeline"
         caption={
           caption ??
-          "Queue-driven review pipeline transitioning KYC sessions from manual 2-day backlogs (2K/day) to automated pre-validation, prioritized routing, and sub-10-minute turnaround (25K/day capacity)."
+          "Queue-driven review pipeline transitioning KYC sessions from manual 2-day backlogs (2K/day) to automated pre-validation, prioritized routing, and sub-5-minute turnaround (25K/day capacity)."
         }
         legend={[
           { label: "Orchestration / Rules", tone: "core" },
@@ -441,7 +441,7 @@ export function ArchitectureDiagram({
             w={188}
             h={64}
             title="Reviewer Queue"
-            subtitle="Priority Routing · <10m SLA"
+            subtitle="Priority Routing · <5m SLA"
             tone="core"
           />
           <NodeBox

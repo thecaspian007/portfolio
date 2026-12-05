@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { getAllArticles, getAllProjects } from "@/lib/content";
 import { plannedArticles } from "@/content/data/planned-writing";
+import { mediumArticles } from "@/content/data/medium-articles";
+import { siteConfig } from "@/content/data/profile";
 import { buildPageMetadata } from "@/lib/seo";
 import { ArticleCard } from "@/components/articles/ArticleCard";
 import { Badge } from "@/components/ui/Badge";
@@ -8,7 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 export const metadata = buildPageMetadata({
   title: "Technical Writing",
   description:
-    "Engineering articles and architectural notes by Sumeet Singh covering multi-tenant SaaS design, idempotency and message delivery, real-time WebRTC systems, Java, Spring Boot, and applied AI.",
+    "Engineering articles and architectural notes by Sumeet Singh covering multi-tenant SaaS design, idempotency and message delivery, real-time WebRTC systems, databases, and applied AI.",
   path: "/writing",
 });
 
@@ -21,16 +24,12 @@ export default function WritingPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <header className="border-b border-[var(--border-subtle)] pb-8">
-        <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
+        <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           Engineering Notes &amp; Deep Dives
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-          Technical Writing
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           Practical backend architecture essays focused on reasoning, trade-offs, failure modes,
-          and concrete Java/Spring Boot patterns—kept cleanly distinct from proprietary employer
-          implementations.
+          and concrete Java/Spring Boot patterns, alongside articles published on Medium.
         </p>
       </header>
 
@@ -39,7 +38,7 @@ export default function WritingPage() {
           id="published-articles-heading"
           className="text-xl font-semibold tracking-tight text-[var(--text-primary)]"
         >
-          Published Articles ({articles.length})
+          Architecture &amp; Backend Deep Dives ({articles.length})
         </h2>
 
         <div className="mt-5 grid gap-5 md:grid-cols-2">
@@ -66,24 +65,100 @@ export default function WritingPage() {
       </section>
 
       <section
+        aria-labelledby="medium-articles-heading"
+        className="mt-16 border-t border-[var(--border-subtle)] pt-12"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2
+            id="medium-articles-heading"
+            className="text-xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Published on Medium ({mediumArticles.length})
+          </h2>
+          <a
+            href={siteConfig.medium}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:underline"
+          >
+            medium.com/@sumeetprince.kumar
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {mediumArticles.map((post) => {
+            const formattedDate = new Date(post.publishedAt).toLocaleDateString(
+              "en-US",
+              {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+              }
+            );
+
+            return (
+              <article
+                key={post.url}
+                className="group flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 font-mono text-xs text-[var(--text-muted)]">
+                    <time dateTime={post.publishedAt}>{formattedDate}</time>
+                    <span>Medium</span>
+                  </div>
+
+                  <h3 className="mt-2 text-base font-semibold tracking-tight text-[var(--text-primary)]">
+                    <a
+                      href={post.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1 transition-colors hover:text-[var(--accent-primary)]"
+                    >
+                      <span>{post.title}</span>
+                    </a>
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {post.summary}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {post.tags.map((tag) => (
+                      <Badge key={tag} variant="subtle">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)] hover:underline"
+                  >
+                    Read on Medium
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
         aria-labelledby="planned-articles-heading"
         className="mt-16 border-t border-[var(--border-subtle)] pt-12"
       >
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-              Editorial Roadmap
-            </p>
-            <h2
-              id="planned-articles-heading"
-              className="mt-1 text-xl font-semibold tracking-tight text-[var(--text-primary)]"
-            >
-              Planned &amp; Draft Outlines ({plannedArticles.length})
-            </h2>
-          </div>
-          <p className="text-xs text-[var(--text-muted)]">
-            Structured outlines queued for deep-dive publication rather than rushed filler posts.
-          </p>
+        <div>
+          <h2
+            id="planned-articles-heading"
+            className="text-xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Planned &amp; Draft Outlines ({plannedArticles.length})
+          </h2>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -141,4 +216,3 @@ export default function WritingPage() {
     </div>
   );
 }
-

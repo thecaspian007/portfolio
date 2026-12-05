@@ -1,5 +1,4 @@
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
-import Link from "next/link";
 import { getAllProjects } from "@/lib/content";
 import { additionalProjects } from "@/content/data/additional-projects";
 import { buildPageMetadata } from "@/lib/seo";
@@ -19,10 +18,7 @@ export default function WorkPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <header className="border-b border-[var(--border-subtle)] pb-8">
-        <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-          Selected Work &amp; Architecture Case Studies
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           Engineering Work
         </h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
@@ -40,21 +36,16 @@ export default function WorkPage() {
         aria-labelledby="additional-projects-heading"
         className="mt-16 border-t border-[var(--border-subtle)] pt-12"
       >
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-              Hackathons, Prototypes &amp; Practice
-            </p>
-            <h2
-              id="additional-projects-heading"
-              className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-            >
-              Additional Projects &amp; Public Repositories
-            </h2>
-          </div>
-          <p className="text-xs text-[var(--text-muted)]">
-            Exploratory work and hackathon projects—explicitly separated from production systems.
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
+            Hackathons, Prototypes &amp; Practice
           </p>
+          <h2
+            id="additional-projects-heading"
+            className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Additional Projects &amp; Public Repositories
+          </h2>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -109,20 +100,6 @@ export default function WorkPage() {
               </div>
             </article>
           ))}
-        </div>
-
-        <div className="mt-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-4 text-sm text-[var(--text-secondary)]">
-          Looking for system design notes or Java low-level design practice? Explore all public
-          repositories at{" "}
-          <Link
-            href="https://github.com/thecaspian007"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-[var(--accent-primary)] underline underline-offset-4"
-          >
-            github.com/thecaspian007
-          </Link>
-          .
         </div>
       </section>
     </div>

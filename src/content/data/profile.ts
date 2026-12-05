@@ -9,20 +9,22 @@ export const siteConfig = {
   github: "https://github.com/thecaspian007",
   githubProfileRepo: "https://github.com/thecaspian007/thecaspian007",
   linkedin: "https://www.linkedin.com/in/sumeet-singh-724839133/",
+  medium: "https://medium.com/@sumeetprince.kumar",
   resumePath: "/resume/Sumeet_Singh_CV.pdf",
+  resumeGithubUrl:
+    "https://github.com/thecaspian007/thecaspian007/blob/main/assets/Sumeet_Singh.pdf",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sumeetsingh.dev",
   seoTitle: "Sumeet Singh | Senior Software Engineer",
   seoDescription:
     "Portfolio of Sumeet Singh, Senior Software Engineer specializing in backend engineering, distributed systems, Java, Spring Boot, cloud-native applications, and applied AI.",
   highlightTechnologies: [
     "Java",
-    "Spring Boot",
     "Python",
-    "Elixir",
-    "AWS",
+    "Cloud (AWS · GCP · Azure)",
     "Kubernetes",
     "Distributed Systems",
-    "LLMs and RAG",
+    "LLMs & RAG",
+    "AI Agents & MCP",
   ],
 };
 
@@ -39,6 +41,12 @@ export const professionalSnapshot: SnapshotMetric[] = [
     label: "Backend & Distributed Systems",
     scope: "Experience",
     context: "Production engineering across IDfy (2021–2024) and SiftHub (2024–Present).",
+  },
+  {
+    value: "900+ RPS",
+    label: "Peak IPL Onboarding Load",
+    scope: "Platform Scale",
+    context: "Handled 900+ RPS during IPL season for Dream11 account onboarding and KYC on IDfy.",
   },
   {
     value: "100K+",
@@ -59,10 +67,16 @@ export const professionalSnapshot: SnapshotMetric[] = [
     context: "12.5× operational throughput expansion for Video KYC review workflows.",
   },
   {
-    value: "2d → <10m",
+    value: "2d → <5m",
     label: "Review Turnaround Time",
     scope: "Operational Impact",
-    context: "Reduced end-to-end KYC review latency from ~2 days to under 10 minutes.",
+    context: "Reduced end-to-end KYC review turnaround from ~2 days to under 5 minutes.",
+  },
+  {
+    value: "50+",
+    label: "Automated RFP Vendor Portals",
+    scope: "Applied AI",
+    context: "Built automated RFP autofilling workflows across 50+ vendor portals at SiftHub.",
   },
   {
     value: "30+",
@@ -71,7 +85,7 @@ export const professionalSnapshot: SnapshotMetric[] = [
     context: "Supported on SiftHub's multi-tenant AI SaaS platform.",
   },
   {
-    value: "15+",
+    value: "20+",
     label: "SaaS Integrations",
     scope: "Ecosystem",
     context: "Enterprise connectors including Salesforce, Gong, Zoom, Notion, Confluence, Outlook, and SharePoint.",
@@ -124,4 +138,3 @@ export const engineeringPhilosophy = [
       "Stay grounded in distributed systems fundamentals while thoughtfully applying emerging capabilities like LLMs, RAG pipelines, and agentic workflows where they solve real problems.",
   },
 ];
-

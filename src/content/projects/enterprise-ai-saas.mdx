@@ -12,10 +12,10 @@ categories:
   - "Distributed Systems"
   - "AI Engineering"
   - "Cloud Infrastructure"
-summary: "Multi-tenant enterprise backend architecture, licensing and quota enforcement, 15+ SaaS connector pipelines, and RAG-powered knowledge workflows supporting 30+ enterprise customers."
+summary: "Multi-tenant enterprise backend architecture, licensing and quota enforcement, 20+ SaaS connector pipelines, automated RFP autofilling across 50+ vendor portals, and RAG workflows supporting 30+ enterprise customers."
 problemStatement: "Enterprise revenue and solutions teams struggle to synthesize scattered knowledge across CRMs, call recordings, wikis, and RFP/RFI documents while enforcing strict tenant isolation, licensing tiers, and granular access controls."
-contribution: "Contributed to core Java/Spring Boot multi-tenant architecture, entitlements and usage-based billing/rate limiting, 15+ enterprise SaaS integration and ingestion pipelines, RBAC, immutable snapshots, read-only forks, and multi-org switching."
-keyOutcome: "Supports 30+ enterprise customers and 15+ SaaS integrations across Enterprise, Starter, and Trial licensing tiers."
+contribution: "Contributed to core Java/Spring Boot multi-tenant architecture, entitlements and usage-based billing/rate limiting, 20+ enterprise SaaS integration and ingestion pipelines, automated RFP autofilling across 50+ vendor portals, RBAC, immutable snapshots, read-only forks, and multi-org switching."
+keyOutcome: "Supports 30+ enterprise customers, 20+ SaaS integrations, and automated RFP autofilling across 50+ vendor portals."
 stack:
   - "Java"
   - "Spring Boot"
@@ -35,13 +35,13 @@ metrics:
     scope: "Business Reach"
     note: "Platform customer base supported across multi-tenant environments."
   - label: "SaaS Integrations"
-    value: "15+"
+    value: "20+"
     scope: "Platform Scale"
     note: "Includes Salesforce, Zoom, Notion, Outlook, Gong, SharePoint, and Confluence."
-  - label: "Licensing Tiers"
-    value: "3 Tiers"
-    scope: "Platform Scale"
-    note: "Enterprise, Starter, and Trial entitlements, quotas, and overage handling."
+  - label: "RFP Portal Automation"
+    value: "50+ Portals"
+    scope: "Applied AI"
+    note: "Automated RFP autofilling supported across 50+ vendor portals."
 relatedArticles:
   - "designing-multi-tenant-saas-architecture"
   - "message-delivery-retries-and-idempotency"
@@ -68,13 +68,13 @@ To serve enterprise buyers, an AI SaaS platform cannot behave like a single-tena
 Designing the backend for an enterprise AI SaaS platform presents four compounding engineering challenges:
 
 1. **Multi-tenant isolation and licensing governance:** Supporting Enterprise, Starter, and Trial plans with different organization configurations, feature entitlements, quotas, rate limits, and usage-based overages without cross-tenant data leakage.
-2. **Heterogeneous SaaS ingestion:** Extracting, normalizing, chunking, and embedding data from 15+ third-party APIs (each with distinct OAuth flows, pagination models, webhooks, and rate limits).
+2. **Heterogeneous SaaS ingestion:** Extracting, normalizing, chunking, and embedding data from 20+ third-party APIs (each with distinct OAuth flows, pagination models, webhooks, and rate limits).
 3. **Safe collaboration and artifact sharing:** Enabling public, private, and client-scoped sharing alongside RBAC, immutable snapshots, read-only forks, and multi-account organization/sandbox switching.
 4. **Asynchronous reliability:** Decoupling heavy ingestion and LLM/embedding workloads from user-facing Spring Boot APIs using AWS event-driven primitives.
 
 ## System Requirements
 
-- **Functional:** Organization-level configuration, tiered licensing (Enterprise, Starter, Trial), quota and overage tracking, 15+ SaaS connectors, document ingestion/chunking/embedding pipelines, RAG retrieval, RBAC, immutable snapshots, read-only forks, and multi-org/sandbox switching.
+- **Functional:** Organization-level configuration, tiered licensing (Enterprise, Starter, Trial), quota and overage tracking, 20+ SaaS connectors, automated RFP autofilling across 50+ vendor portals, document ingestion/chunking/embedding pipelines, RAG retrieval, RBAC, immutable snapshots, read-only forks, and multi-org/sandbox switching.
 - **Non-Functional:** Strict logical tenant isolation across MongoDB, RDS, Redis, S3, and vector stores; bounded blast radius from noisy neighbors; idempotent connector syncs; auditable access checks; and cloud-native horizontal scaling on AWS EKS.
 
 ## Architecture
@@ -98,7 +98,8 @@ This diagram represents the conceptual architectural layers supported by my back
 ## My Role and Contributions
 
 - **Multi-Tenant & Licensing Architecture:** Contributed to tenant context propagation, organization-level configuration, Enterprise/Starter/Trial entitlement enforcement, quota evaluation, rate limiting, and usage-based billing/overage tracking.
-- **Enterprise SaaS Integrations:** Built and maintained backend ingestion workflows supporting 15+ enterprise connectors including Salesforce, Zoom, Notion, Outlook, Gong, SharePoint, and Confluence.
+- **Enterprise SaaS Integrations:** Built and maintained backend ingestion workflows supporting 20+ enterprise connectors including Salesforce, Zoom, Notion, Outlook, Gong, SharePoint, and Confluence.
+- **Automated RFP Vendor Portal Autofilling:** Built automated RFP autofilling workflows across 50+ vendor portals, connecting retrieval pipelines to structured questionnaire completion.
 - **Data Ingestion & AI Pipelines:** Worked on backend stages for connector sync, data normalization, chunking, embedding generation, vector indexing, and retrieval pipelines feeding LLM-powered workflows.
 - **Collaboration & Governance Controls:** Contributed to RBAC enforcement, public/private/client sharing boundaries, immutable snapshots, read-only forks, and multi-account organization and sandbox switching.
 
@@ -157,7 +158,7 @@ Enterprise RFP responses and shared client portals require strong guarantees aft
 
 ## Challenges
 
-- **Diverse external API semantics:** Handling inconsistent webhook reliability, OAuth token refreshes, pagination cursors, and strict rate limits across 15+ SaaS vendors.
+- **Diverse external API semantics:** Handling inconsistent webhook reliability, OAuth token refreshes, pagination cursors, and strict rate limits across 20+ SaaS vendors.
 - **Noisy-neighbor protection:** Preventing one customer's bulk knowledge backfill from degrading retrieval or API responsiveness for other tenants.
 - **Multi-org and sandbox switching:** Ensuring tokens, caches, and client-visible state update atomically when a user switches organizations or sandbox environments.
 
@@ -172,7 +173,8 @@ Enterprise RFP responses and shared client portals require strong guarantees aft
 | Metric | Value | Scope / Context |
 | --- | --- | --- |
 | Enterprise Customers Supported | **30+** | Platform customer base on SiftHub |
-| SaaS Integrations Supported | **15+** | Connectors including Salesforce, Zoom, Notion, Outlook, Gong, SharePoint, Confluence |
+| SaaS Integrations Supported | **20+** | Connectors including Salesforce, Zoom, Notion, Outlook, Gong, SharePoint, Confluence |
+| Automated RFP Vendor Portals | **50+** | Vendor portals supported for automated RFP autofilling |
 | Licensing Tiers Governed | **3** | Enterprise, Starter, and Trial plans with entitlements, quotas, and overages |
 
 <Callout type="placeholder" title="Pending Confirmation (CONTENT_REVIEW.md)">

@@ -38,10 +38,7 @@ export default function AboutPage() {
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         {/* Professional Introduction */}
         <header className="border-b border-[var(--border-subtle)] pb-10">
-          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-            Background &amp; Engineering Philosophy
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             About {siteConfig.name}
           </h1>
 
@@ -98,12 +95,9 @@ export default function AboutPage() {
           aria-labelledby="career-heading"
           className="border-b border-[var(--border-subtle)] py-12"
         >
-          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-            01 · Experience
-          </p>
           <h2
             id="career-heading"
-            className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
           >
             Career Journey
           </h2>
@@ -158,12 +152,9 @@ export default function AboutPage() {
           aria-labelledby="education-heading"
           className="border-b border-[var(--border-subtle)] py-12"
         >
-          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-            02 · Academic Background
-          </p>
           <h2
             id="education-heading"
-            className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
           >
             Education
           </h2>
@@ -208,12 +199,9 @@ export default function AboutPage() {
           aria-labelledby="achievements-heading"
           className="border-b border-[var(--border-subtle)] py-12"
         >
-          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-            03 · Recognition &amp; Learning
-          </p>
           <h2
             id="achievements-heading"
-            className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
           >
             Achievements &amp; Training
           </h2>
@@ -242,23 +230,17 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                {(item.url || item.needsConfirmation) && (
+                {item.url && (
                   <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
-                    {item.url ? (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-primary)] hover:underline"
-                      >
-                        View repository
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                        Additional certificate/project details noted in CONTENT_REVIEW.md
-                      </span>
-                    )}
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs text-[var(--accent-primary)] hover:underline"
+                    >
+                      View repository
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
                   </div>
                 )}
               </div>
@@ -266,16 +248,13 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Engineering Philosophy */}
+        {/* How I Build Systems */}
         <section aria-labelledby="philosophy-heading" className="pt-12">
-          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-            04 · How I Build Systems
-          </p>
           <h2
             id="philosophy-heading"
-            className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
           >
-            Engineering Philosophy
+            How I Build Systems
           </h2>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">

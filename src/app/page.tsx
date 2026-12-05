@@ -5,7 +5,6 @@ import {
   Download,
   Github,
   Linkedin,
-  Terminal,
 } from "lucide-react";
 import {
   professionalSnapshot,
@@ -13,6 +12,7 @@ import {
 } from "@/content/data/profile";
 import { skillDomains } from "@/content/data/skills";
 import { experiences } from "@/content/data/experience";
+import { mediumArticles } from "@/content/data/medium-articles";
 import { getAllArticles, getAllProjects } from "@/lib/content";
 import { isResumePdfAvailable } from "@/lib/resume";
 import { buildPageMetadata } from "@/lib/seo";
@@ -30,6 +30,7 @@ export const metadata = buildPageMetadata({
 export default function HomePage() {
   const projects = getAllProjects().filter((p) => p.featured);
   const articles = getAllArticles().slice(0, 4);
+  const featuredMedium = mediumArticles.filter((m) => m.featuredOnHome);
   const resumeExists = isResumePdfAvailable();
 
   const personSchema = {
@@ -40,7 +41,7 @@ export default function HomePage() {
     description: siteConfig.seoDescription,
     url: siteConfig.siteUrl,
     email: `mailto:${siteConfig.email}`,
-    sameAs: [siteConfig.github, siteConfig.linkedin],
+    sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.medium],
     worksFor: {
       "@type": "Organization",
       name: "SiftHub",
@@ -53,13 +54,18 @@ export default function HomePage() {
       "Backend Engineering",
       "Java",
       "Spring Boot",
+      "Python",
       "Distributed Systems",
       "Microservices",
       "AWS",
+      "GCP",
+      "Azure",
       "Kubernetes",
       "WebRTC",
       "Applied AI",
       "RAG",
+      "AI Agents",
+      "MCP",
     ],
   };
 
@@ -70,14 +76,13 @@ export default function HomePage() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Section 2: Hero */}
         <section className="border-b border-[var(--border-subtle)] py-14 sm:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)]">
-            <Terminal className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
-            <span>{siteConfig.role} · SiftHub</span>
-          </div>
-
-          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {siteConfig.name}
           </h1>
+
+          <p className="mt-2 font-mono text-sm font-medium text-[var(--accent-primary)]">
+            {siteConfig.role}
+          </p>
 
           <p className="font-serif-editorial mt-3 max-w-3xl text-xl leading-snug text-[var(--text-primary)] sm:text-2xl">
             {siteConfig.headline}
@@ -155,24 +160,16 @@ export default function HomePage() {
           aria-labelledby="snapshot-heading"
           className="border-b border-[var(--border-subtle)] py-12 sm:py-14"
         >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-                01 · Production Impact &amp; Scale
-              </p>
-              <h2
-                id="snapshot-heading"
-                className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-              >
-                Professional Snapshot
-              </h2>
-            </div>
-            <p className="text-xs text-[var(--text-muted)]">
-              Distinguishing platform scale, team/operational outcomes, and enterprise reach.
-            </p>
+          <div>
+            <h2
+              id="snapshot-heading"
+              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            >
+              Professional Snapshot
+            </h2>
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {professionalSnapshot.map((item) => (
               <div
                 key={item.label}
@@ -203,17 +200,12 @@ export default function HomePage() {
           className="border-b border-[var(--border-subtle)] py-12 sm:py-16"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-                02 · Systems &amp; Case Studies
-              </p>
-              <h2
-                id="selected-work-heading"
-                className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-              >
-                Selected Engineering Work
-              </h2>
-            </div>
+            <h2
+              id="selected-work-heading"
+              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            >
+              Selected Engineering Work
+            </h2>
             <Link
               href="/work"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:underline"
@@ -235,21 +227,13 @@ export default function HomePage() {
           aria-labelledby="expertise-heading"
           className="border-b border-[var(--border-subtle)] py-12 sm:py-16"
         >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-                03 · Engineering Domains
-              </p>
-              <h2
-                id="expertise-heading"
-                className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-              >
-                Technical Expertise
-              </h2>
-            </div>
-            <p className="text-xs text-[var(--text-muted)]">
-              Highlighted badges reflect primary daily production stack; subtle badges reflect working/applied experience.
-            </p>
+          <div>
+            <h2
+              id="expertise-heading"
+              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            >
+              Technical Expertise
+            </h2>
           </div>
 
           <div className="mt-7 grid gap-5 md:grid-cols-2">
@@ -287,24 +271,30 @@ export default function HomePage() {
           className="border-b border-[var(--border-subtle)] py-12 sm:py-16"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-                04 · Engineering Notes
-              </p>
-              <h2
-                id="writing-heading"
-                className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-              >
-                Technical Writing
-              </h2>
-            </div>
-            <Link
-              href="/writing"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:underline"
+            <h2
+              id="writing-heading"
+              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
             >
-              View writing index &amp; outlines
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+              Technical Writing
+            </h2>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href={siteConfig.medium}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)]"
+              >
+                Medium (@sumeetprince.kumar)
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <Link
+                href="/writing"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:underline"
+              >
+                All articles
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="mt-7 grid gap-5 md:grid-cols-3">
@@ -312,6 +302,51 @@ export default function HomePage() {
               <ArticleCard key={article.slug} article={article} />
             ))}
           </div>
+
+          {featuredMedium.length > 0 && (
+            <div className="mt-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Selected Articles on Medium
+                </h3>
+                <Link
+                  href="/writing#medium-articles-heading"
+                  className="font-mono text-xs text-[var(--accent-primary)] hover:underline"
+                >
+                  View all {mediumArticles.length} Medium articles →
+                </Link>
+              </div>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {featuredMedium.map((post) => (
+                  <a
+                    key={post.url}
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start justify-between gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-3 transition-colors hover:border-[var(--border-strong)]"
+                  >
+                    <div>
+                      <p className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+                        {post.title}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
+                        {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        })}{" "}
+                        · Medium
+                      </p>
+                    </div>
+                    <ArrowUpRight
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)]"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Section 7: Professional Experience Preview */}
@@ -320,17 +355,12 @@ export default function HomePage() {
           className="py-12 sm:py-16"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-primary)]">
-                05 · Career Timeline
-              </p>
-              <h2
-                id="experience-heading"
-                className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-              >
-                Professional Experience
-              </h2>
-            </div>
+            <h2
+              id="experience-heading"
+              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+            >
+              Professional Experience
+            </h2>
             <Link
               href="/about"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:underline"
@@ -374,4 +404,3 @@ export default function HomePage() {
     </>
   );
 }
-

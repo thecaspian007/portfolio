@@ -12,10 +12,10 @@ categories:
   - "Backend Engineering"
   - "Distributed Systems"
   - "Cloud Infrastructure"
-summary: "Production real-time P2P Video KYC infrastructure built on Java microservices, WebRTC, Janus, and RabbitMQ supporting 100K+ daily calls and 7K+ concurrent sessions for major financial institutions."
+summary: "Production real-time P2P Video KYC and onboarding infrastructure built on Java microservices, WebRTC, Janus, and RabbitMQ supporting 100K+ daily calls, 7K+ concurrent sessions, and 900+ RPS peak IPL traffic for Dream11."
 problemStatement: "Regulated banking and fintech onboarding requires low-latency, resilient live video verification sessions capable of handling unpredictable network conditions, high concurrent load, and strict auditability across millions of end users."
 contribution: "Built and maintained Java backend microservices, session lifecycle and signaling workflows, asynchronous RabbitMQ processing, and production observability pipelines across 3+ years (SE to Senior SE)."
-keyOutcome: "Platform supported 100K+ daily calls and 7K+ concurrent sessions for enterprise customers including Amex, Amazon Pay, HDFC Bank, PhonePe, and Federal Bank."
+keyOutcome: "Platform supported 100K+ daily calls, 7K+ concurrent sessions, and 900+ RPS peak IPL-season onboarding traffic (Dream11) alongside Amex, Amazon Pay, HDFC Bank, PhonePe, and Federal Bank."
 stack:
   - "Java"
   - "Microservices"
@@ -38,10 +38,10 @@ metrics:
     value: "7K+"
     scope: "Platform Scale"
     note: "Concurrent real-time media and signaling sessions supported."
-  - label: "Enterprise Customers"
-    value: "Amex, Amazon Pay, HDFC Bank, PhonePe, Federal Bank"
-    scope: "Business Reach"
-    note: "Regulated financial and payments enterprises served by the platform."
+  - label: "Peak Onboarding Load"
+    value: "900+ RPS"
+    scope: "Platform Scale"
+    note: "Handled 900+ RPS during IPL season for Dream11 account onboarding and KYC."
 relatedArticles:
   - "scaling-real-time-video-communication-systems"
   - "message-delivery-retries-and-idempotency"
@@ -56,7 +56,7 @@ placeholderNotice: "Internal Janus cluster topology, exact call-routing algorith
 
 During my tenure at IDfy (Software Engineer from July 2021 to June 2023, and Senior Software Engineer from July 2023 to November 2024), I worked on the backend and real-time communication systems powering IDfy's enterprise Video KYC platform.
 
-The platform enabled regulated financial institutions—including **Amex**, **Amazon Pay**, **HDFC Bank**, **PhonePe**, and **Federal Bank**—to conduct live, auditable video identity verification at national scale, supporting **100K+ daily calls** and **7K+ concurrent sessions**.
+The platform enabled regulated financial institutions and high-traffic consumer apps—including **Dream11** (account onboarding and KYC, handling **900+ RPS** peak load during the IPL season), **Amex**, **Amazon Pay**, **HDFC Bank**, **PhonePe**, and **Federal Bank**—to conduct live, auditable video identity verification and onboarding at national scale, supporting **100K+ daily calls** and **7K+ concurrent sessions**.
 
 ## Business Context
 
@@ -169,7 +169,7 @@ Debugging real-time systems requires correlating application logs with media-ser
 | --- | --- | --- |
 | Daily Video KYC Calls | **100K+** | Platform scale supported at IDfy |
 | Concurrent Sessions | **7K+** | Peak concurrent WebRTC/Janus sessions supported |
-| Enterprise Adoption | **5+ Named Tier-1 Clients** | Included Amex, Amazon Pay, HDFC Bank, PhonePe, Federal Bank |
+| Enterprise Adoption | **Dream11 (900+ RPS IPL) & Tier-1 Banks** | Served Dream11, Amex, Amazon Pay, HDFC Bank, PhonePe, Federal Bank |
 
 ## Lessons Learned
 

@@ -11,10 +11,10 @@ categories:
   - "Backend Engineering"
   - "Distributed Systems"
   - "Architecture and Design"
-summary: "Automated, queue-driven compliance review pipeline that helped scale daily Video KYC review capacity from ~2,000 to 25,000 reviews and cut turnaround time from ~2 days to under 10 minutes."
+summary: "Automated, queue-driven compliance review pipeline that helped scale daily Video KYC review capacity from ~2,000 to 25,000 reviews and cut turnaround time from ~2 days to under 5 minutes."
 problemStatement: "Manual, poorly batched Video KYC compliance review workflows created multi-day backlogs (~2 days turnaround) and capped daily operational capacity at ~2,000 reviews, delaying customer onboarding for regulated financial enterprises."
 contribution: "Contributed to backend workflow automation, asynchronous queue-based processing, state-machine reliability, error handling, and operational telemetry pipelines."
-keyOutcome: "Team and engineering improvements expanded daily review capacity from ~2K to 25K reviews/day (12.5×) and reduced turnaround time from ~2 days to under 10 minutes."
+keyOutcome: "Team and engineering improvements expanded daily review capacity from ~2K to 25K reviews/day (12.5×) and reduced turnaround time from ~2 days to under 5 minutes."
 stack:
   - "Java"
   - "Microservices"
@@ -28,7 +28,7 @@ metrics:
     scope: "Operational Impact"
     note: "Team & engineering workflow transformation (~12.5× capacity expansion)."
   - label: "Review Turnaround Time"
-    value: "~2 days → <10 min"
+    value: "~2 days → <5 min"
     scope: "Operational Impact"
     note: "End-to-end compliance review latency improvement."
 relatedArticles:
@@ -63,7 +63,7 @@ The original review operations suffered from several systemic bottlenecks:
 ## System Requirements
 
 - **Functional:** Automated post-call ingestion of Video KYC artifacts, rule-based pre-checks, structured task routing into reviewer queues, deterministic state transitions, and compliance audit logging.
-- **Non-Functional:** Support 25,000+ daily review workflows with end-to-end turnaround under 10 minutes; idempotent task execution under message redelivery; bounded retries with clear failure isolation; and analytical visibility into queue SLAs.
+- **Non-Functional:** Support 25,000+ daily review workflows with end-to-end turnaround under 5 minutes; idempotent task execution under message redelivery; bounded retries with clear failure isolation; and analytical visibility into queue SLAs.
 
 ## Architecture
 
@@ -77,7 +77,7 @@ The original review operations suffered from several systemic bottlenecks:
 4. **Analytics & SLA Monitoring:** State transition timestamps flow into **ClickHouse** and **Metabase** dashboards so operational bottlenecks are visible immediately.
 
 <Callout type="placeholder" title="Scope & Attribution Note">
-Expanding review capacity from ~2K to 25K/day and cutting turnaround from ~2 days to under 10 minutes was a cross-functional engineering and operations achievement. My contributions focused on the backend services, queue-driven workflow processing, reliability, and telemetry layers.
+Expanding review capacity from ~2K to 25K/day and cutting turnaround from ~2 days to under 5 minutes was a cross-functional engineering and operations achievement. My contributions focused on the backend services, queue-driven workflow processing, reliability, and telemetry layers.
 </Callout>
 
 ## My Role and Contributions
@@ -119,7 +119,7 @@ When processing tens of thousands of review jobs daily across distributed worker
 
 ## Trade-offs
 
-- **Event-driven complexity vs. simple cron batches:** Moving to continuous RabbitMQ-driven state machines required stronger idempotency, retry policies, and consumer monitoring than simple scheduled batch jobs, but was essential to achieve sub-10-minute SLAs.
+- **Event-driven complexity vs. simple cron batches:** Moving to continuous RabbitMQ-driven state machines required stronger idempotency, retry policies, and consumer monitoring than simple scheduled batch jobs, but was essential to achieve sub-5-minute SLAs.
 - **Strict state-machine constraints vs. ad-hoc updates:** Enforcing legal state transitions adds slight schema rigidity, while preventing race conditions between automated workers and human reviewers.
 
 ## Challenges
@@ -139,7 +139,7 @@ When processing tens of thousands of review jobs daily across distributed worker
 | Metric | Before | After | Scope |
 | --- | --- | --- | --- |
 | Daily Review Capacity | ~2,000 / day | **25,000 / day** | Team & engineering operational impact (~12.5×) |
-| End-to-End Turnaround | ~2 days | **< 10 minutes** | Team & engineering operational impact |
+| End-to-End Turnaround | ~2 days | **< 5 minutes** | Team & engineering operational impact |
 
 ## Lessons Learned
 

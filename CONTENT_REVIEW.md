@@ -33,7 +33,7 @@ This document tracks every placeholder, external limitation, and detail that req
 - **TODO / Confirm:** Confirm the exact division of responsibilities you personally owned across WebRTC signaling, Janus integration, RabbitMQ workflows, and ClickHouse/Logstash observability.
 
 ### C. IDfy — RBI Video KYC Review Workflow (`/work/rbi-review-workflow`)
-- **TODO / Confirm:** Confirm the timeline range (`2022 – 2024` is used broadly within your IDfy tenure) and whether you want to specify your exact individual contribution to the 2K → 25K capacity and 2 days → <10 minutes turnaround gains.
+- **TODO / Confirm:** Confirm the timeline range (`2022 – 2024` is used broadly within your IDfy tenure) and whether you want to specify your exact individual contribution to the 2K → 25K capacity and 2 days → <5 minutes turnaround gains.
 
 ### D. IDfy — Custom Domain Infrastructure (`/work/custom-domain-infrastructure`)
 - **TODO / Confirm:** Confirm whether TLS automation used Kubernetes `cert-manager` (ACME/Let's Encrypt) or managed cloud certificates, and which cloud ingress controller (e.g., NGINX Ingress, AWS ALB, GKE Ingress) was used—if safe to share.
