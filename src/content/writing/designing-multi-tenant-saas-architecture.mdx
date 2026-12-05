@@ -1,0 +1,150 @@
+---
+slug: "designing-multi-tenant-saas-architecture"
+title: "Designing a Multi-Tenant SaaS Architecture"
+summary: "Architectural trade-offs in multi-tenant backend systems: logical vs. physical isolation, request-scoped tenant context in Java and Spring Boot, licensing entitlements, and noisy-neighbor protection."
+publishedAt: "2026-10-18"
+readingTime: "8 min read"
+tags:
+  - "Java"
+  - "Spring Boot"
+  - "Multi-Tenancy"
+  - "SaaS Architecture"
+  - "System Design"
+relatedProjects:
+  - "enterprise-ai-saas"
+  - "custom-domain-infrastructure"
+featured: true
+---
+
+## Overview
+
+Multi-tenancy is rarely just a `tenant_id` column on a database table. Once a B2B SaaS platform serves Trial, Starter, and Enterprise customers concurrently, tenancy touches authentication, request routing, caching, asynchronous queues, rate limiting, and billing entitlements.
+
+<Callout type="info" title="Scope Note">
+This article discusses general multi-tenant architecture patterns and illustrative Java/Spring Boot examples grounded in industry engineering principles. Any connection to my production experience at SiftHub or IDfy is conceptual; proprietary schemas and internal implementation details are excluded.
+</Callout>
+
+## Choosing an Isolation Model
+
+Most B2B backends navigate three primary persistence topologies:
+
+| Isolation Model | Operational Overhead | Noisy-Neighbor Risk | Best Suited For |
+| --- | --- | --- | --- |
+| **Shared DB, Shared Schema (Logical)** | Low | Higher (requires strict quotas & indexing) | High-volume Trial/Starter tiers and unified SaaS upgrades |
+| **Shared DB, Separate Schemas** | Medium | Medium (shared connection pools & CPU) | Moderate enterprise counts with compliance separation |
+| **Database / Cluster per Tenant (Physical)** | High | Low | Strict regulated enterprise tiers or dedicated VPC deployments |
+
+In practice, many production platforms start with **logical isolation** across core operational stores (pairing composite indexes led by `tenantId` with strict application-layer guards) and selectively layer physical isolation (dedicated buckets, indices, or clusters) only when compliance or scale demands it.
+
+## Propagating Tenant Context Safely in Spring Boot
+
+The most common source of cross-tenant bugs is implicit or thread-leaked tenant state—for example, forgetting to clear a `ThreadLocal`, trusting a client-supplied header without membership verification, or dropping tenant metadata when dispatching an async job.
+
+A clean pattern in **Java and Spring Boot** resolves the tenant from the authenticated principal (plus verified workspace/org switching claims), validates membership, binds an immutable `TenantContext`, and guarantees cleanup in a `finally` block.
+
+```java
+public record TenantContext(
+    String tenantId,
+    String organizationId,
+    String planTier,
+    boolean sandbox
+) {}
+
+public final class TenantContextHolder {
+    private static final ThreadLocal<TenantContext> CONTEXT = new ThreadLocal<>();
+
+    private TenantContextHolder() {}
+
+    public static void set(TenantContext ctx) {
+        CONTEXT.set(ctx);
+    }
+
+    public static TenantContext require() {
+        TenantContext ctx = CONTEXT.get();
+        if (ctx == null) {
+            throw new IllegalStateException("TenantContext is not bound to current request");
+        }
+        return ctx;
+    }
+
+    public static void clear() {
+        CONTEXT.remove();
+    }
+}
+```
+
+Wiring this inside a Spring `OncePerRequestFilter` ensures every downstream repository, cache key builder, and event publisher reads from a single verified source of truth:
+
+```java
+@Component
+public class TenantResolutionFilter extends OncePerRequestFilter {
+
+    private final TenantMembershipService membershipService;
+
+    public TenantResolutionFilter(TenantMembershipService membershipService) {
+        this.membershipService = membershipService;
+    }
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain) throws ServletException, IOException {
+        try {
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            String requestedOrgId = request.getHeader("X-Organization-Id");
+
+            if (auth != null && auth.isAuthenticated()) {
+                TenantContext ctx = membershipService.resolveVerifiedContext(
+                        auth.getName(), requestedOrgId);
+                TenantContextHolder.set(ctx);
+            }
+
+            filterChain.doFilter(request, response);
+        } finally {
+            // Mandatory: prevents context leakage across pooled Tomcat/Netty threads
+            TenantContextHolder.clear();
+        }
+    }
+}
+```
+
+### Extending Context Across Async Boundaries
+
+`ThreadLocal` breaks the moment work leaves the HTTP request thread—via `@Async`, `CompletableFuture`, or queues like **SQS** and **RabbitMQ**. Every asynchronous envelope should explicitly carry `tenantId`, `organizationId`, and `correlationId` as first-class message attributes, and consumers should bind and clear `TenantContextHolder` around each message execution.
+
+## Entitlements, Quotas, and Noisy-Neighbor Protection
+
+<MermaidDiagram
+  title="Layered Multi-Tenant Request Guard"
+  caption="Separating fast-path Redis rate limiting from entitlement evaluation and asynchronous usage metering."
+  chart={`
+flowchart LR
+  Req["Incoming Request"] --> Auth["Auth & Membership Check"]
+  Auth --> Ent["Plan Entitlement Check<br/>(Trial / Starter / Enterprise)"]
+  Ent --> RL["Redis Per-Tenant Rate Limit"]
+  RL --> App["Domain Service + Scoped Queries"]
+  App --> Usage["Async Usage Event (SQS / Queue)"]
+  `}
+/>
+
+When Trial, Starter, and Enterprise tiers share compute:
+
+1. **Plan Entitlements** answer *"Can this organization use feature X?"* Cache plan descriptors with short TTLs and invalidate on subscription changes.
+2. **Per-Tenant Rate Limits** in **Redis** answer *"Is this tenant exceeding burst capacity right now?"* Separating burst protection by tenant prevents one customer's runaway script or webhook storm from exhausting database connections for everyone else.
+3. **Usage Metering & Overages** should emit immutable usage events asynchronously rather than locking billing rows synchronously inside every API call.
+
+## Cache Keys, Vector Indexes, and Multi-Org Switching
+
+Three subtle areas often trip up multi-tenant teams:
+
+- **Shared Caches (Redis):** Never key caches solely by resource ID (`doc:123`). Always namespace keys (`tenant:{tenantId}:org:{orgId}:doc:123`) so multi-account or sandbox switching never serves stale permissions or cross-tenant payloads.
+- **External Sharing & Immutable Snapshots:** When tenants share artifacts publicly or with external clients, bind those links to immutable point-in-time snapshots with explicit scopes rather than exposing live mutable workspace queries.
+- **AI / Vector Retrieval:** Metadata filtering (`tenant_id == X` and document ACL checks) must be enforced *inside* the retrieval query or strictly before returning chunks to an LLM prompt—never rely on LLM instructions for tenant boundaries.
+
+## Key Takeaways
+
+- Treat tenant identity as an explicit, verified security boundary across HTTP, caches, queues, and search indexes.
+- Always clear `ThreadLocal` context in `finally` blocks and serialize tenant metadata explicitly into asynchronous messages.
+- Protect shared databases and downstream APIs with Redis-backed per-tenant rate limits before noisy neighbors create cascading latency.
+
