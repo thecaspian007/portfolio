@@ -12,13 +12,12 @@ Production portfolio website for **Sumeet Singh**, Senior Software Engineer spec
 
 ## Routes
 
-- `/` — Editorial engineering homepage (Hero, Professional Snapshot, Selected Work, Technical Expertise, Writing Preview, Experience, Footer)
+- `/` — About & landing page (Hero, Professional Snapshot, BITS Pilani Education, Career Journey, Technical Expertise, Technical Writing)
 - `/work` — Project index with category filtering + additional open-source/hackathon projects
 - `/work/[slug]` — Detailed engineering case studies with sticky TOC, diagrams, metrics, and trade-offs
-- `/writing` — Technical writing index + planned article outlines
+- `/writing` — Technical writing index, Medium publications, and planned article outlines
 - `/writing/[slug]` — Long-form technical articles with Java/Spring Boot code examples and diagrams
-- `/about` — Background, career timeline, BITS Pilani dual-degree education, achievements, and engineering philosophy
-- `/resume` — Resume page with PDF preview/download support (`public/resume/Sumeet_Singh_CV.pdf`) + full online summary
+- `/resume` — Resume page with PDF preview/download (`public/resume/Sumeet_Singh_CV.pdf`) + full online summary
 - `/contact` — Direct contact channels (email, LinkedIn, GitHub)
 - `/sitemap.xml` & `/robots.txt` — Dynamic SEO sitemap and crawler rules
 

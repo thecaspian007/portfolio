@@ -3,10 +3,9 @@ import { ArrowUpRight, Github, Linkedin, Mail, FileText } from "lucide-react";
 import { siteConfig } from "@/content/data/profile";
 
 const footerNav = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/writing", label: "Writing" },
-  { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
   { href: "/contact", label: "Contact" },
 ];
@@ -107,13 +106,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Built with Next.js, TypeScript, and
-            MDX.
-          </p>
-          <p className="font-mono">
-            Backend Engineering · Distributed Systems · Cloud-Native · Applied AI
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
         </div>
       </div>

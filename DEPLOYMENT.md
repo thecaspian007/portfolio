@@ -57,7 +57,7 @@ npm run build
 npm run start
 ```
 
-Open `http://localhost:3000` and verify navigation, theme toggle (light/dark + refresh persistence), `/work` category filters, `/work/[slug]` diagrams, `/writing/[slug]`, `/about`, `/resume`, and `/contact`.
+Open `http://localhost:3000` and verify navigation, theme toggle (light/dark + refresh persistence), `/work` category filters, `/work/[slug]` diagrams, `/writing/[slug]`, `/resume`, and `/contact`.
 
 ---
 

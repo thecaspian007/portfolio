@@ -8,10 +8,9 @@ import { siteConfig } from "@/content/data/profile";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const navItems = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/writing", label: "Writing" },
-  { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
 ];
 

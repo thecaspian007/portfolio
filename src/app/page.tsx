@@ -4,21 +4,22 @@ import {
   ArrowUpRight,
   Download,
   Github,
+  GraduationCap,
   Linkedin,
 } from "lucide-react";
 import {
+  educationInfo,
   professionalSnapshot,
   siteConfig,
 } from "@/content/data/profile";
 import { skillDomains } from "@/content/data/skills";
 import { experiences } from "@/content/data/experience";
 import { mediumArticles } from "@/content/data/medium-articles";
-import { getAllArticles, getAllProjects } from "@/lib/content";
+import { getAllArticles } from "@/lib/content";
 import { isResumePdfAvailable } from "@/lib/resume";
 import { buildPageMetadata } from "@/lib/seo";
 import { Badge } from "@/components/ui/Badge";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ArticleCard } from "@/components/articles/ArticleCard";
 
 export const metadata = buildPageMetadata({
@@ -27,8 +28,7 @@ export const metadata = buildPageMetadata({
   path: "/",
 });
 
-export default function HomePage() {
-  const projects = getAllProjects().filter((p) => p.featured);
+export default function AboutHomePage() {
   const articles = getAllArticles().slice(0, 4);
   const featuredMedium = mediumArticles.filter((m) => m.featuredOnHome);
   const resumeExists = isResumePdfAvailable();
@@ -48,7 +48,7 @@ export default function HomePage() {
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "BITS Pilani, Pilani Campus",
+      name: educationInfo.institution,
     },
     knowsAbout: [
       "Backend Engineering",
@@ -74,7 +74,7 @@ export default function HomePage() {
       <JsonLd data={personSchema} />
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Section 2: Hero */}
+        {/* Section 1: Hero */}
         <section className="border-b border-[var(--border-subtle)] py-14 sm:py-20">
           <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             {siteConfig.name}
@@ -155,19 +155,17 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Section 3: Professional Snapshot */}
+        {/* Section 2: Professional Snapshot */}
         <section
           aria-labelledby="snapshot-heading"
           className="border-b border-[var(--border-subtle)] py-12 sm:py-14"
         >
-          <div>
-            <h2
-              id="snapshot-heading"
-              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-            >
-              Professional Snapshot
-            </h2>
-          </div>
+          <h2
+            id="snapshot-heading"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Professional Snapshot
+          </h2>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {professionalSnapshot.map((item) => (
@@ -194,32 +192,108 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Section 4: Selected Engineering Work */}
+        {/* Section 3: Education */}
         <section
-          aria-labelledby="selected-work-heading"
+          aria-labelledby="education-heading"
+          className="border-b border-[var(--border-subtle)] py-12 sm:py-14"
+        >
+          <h2
+            id="education-heading"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Education
+          </h2>
+
+          <div className="mt-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex items-start gap-3">
+                <GraduationCap
+                  className="mt-1 h-5 w-5 shrink-0 text-[var(--accent-primary)]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+                    {educationInfo.institution}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+                    {educationInfo.program}
+                  </p>
+                </div>
+              </div>
+              <span className="font-mono text-xs text-[var(--text-muted)]">
+                {educationInfo.duration}
+              </span>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {educationInfo.degrees.map((degree) => (
+                <Badge key={degree} variant="accent">
+                  {degree}
+                </Badge>
+              ))}
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {educationInfo.notes}
+            </p>
+          </div>
+        </section>
+
+        {/* Section 4: Career Journey */}
+        <section
+          aria-labelledby="career-heading"
           className="border-b border-[var(--border-subtle)] py-12 sm:py-16"
         >
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2
-              id="selected-work-heading"
-              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-            >
-              Selected Engineering Work
-            </h2>
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:underline"
-            >
-              All projects &amp; repositories
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <h2
+            id="career-heading"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Career Journey
+          </h2>
 
-          <div className="mt-7 grid gap-6">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} compact />
+          <ol className="relative mt-8 space-y-8 border-l border-[var(--border-strong)] pl-6">
+            {experiences.map((exp) => (
+              <li key={exp.id} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--accent-primary)] bg-[var(--bg-canvas)]"
+                />
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+                        {exp.organization}
+                      </h3>
+                      <p className="text-sm font-medium text-[var(--accent-primary)]">
+                        {exp.role}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {exp.period}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {exp.summary}
+                  </p>
+
+                  <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm text-[var(--text-secondary)]">
+                    {exp.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {exp.focusAreas.map((area) => (
+                      <Badge key={area} variant="subtle">
+                        {area}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         {/* Section 5: Technical Expertise */}
@@ -227,14 +301,12 @@ export default function HomePage() {
           aria-labelledby="expertise-heading"
           className="border-b border-[var(--border-subtle)] py-12 sm:py-16"
         >
-          <div>
-            <h2
-              id="expertise-heading"
-              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-            >
-              Technical Expertise
-            </h2>
-          </div>
+          <h2
+            id="expertise-heading"
+            className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+          >
+            Technical Expertise
+          </h2>
 
           <div className="mt-7 grid gap-5 md:grid-cols-2">
             {skillDomains.map((group) => (
@@ -265,10 +337,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Section 6: Technical Writing Preview */}
+        {/* Section 6: Technical Writing */}
         <section
           aria-labelledby="writing-heading"
-          className="border-b border-[var(--border-subtle)] py-12 sm:py-16"
+          className="py-12 sm:py-16"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2
@@ -347,58 +419,6 @@ export default function HomePage() {
               </div>
             </div>
           )}
-        </section>
-
-        {/* Section 7: Professional Experience Preview */}
-        <section
-          aria-labelledby="experience-heading"
-          className="py-12 sm:py-16"
-        >
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2
-              id="experience-heading"
-              className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
-            >
-              Professional Experience
-            </h2>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)] hover:underline"
-            >
-              Full background &amp; philosophy
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-7 space-y-4">
-            {experiences.map((exp) => (
-              <div
-                key={exp.id}
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
-              >
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                      {exp.role} · {exp.organization}
-                    </h3>
-                  </div>
-                  <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {exp.period}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {exp.summary}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {exp.focusAreas.map((area) => (
-                    <Badge key={area} variant="subtle">
-                      {area}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
       </div>
     </>
